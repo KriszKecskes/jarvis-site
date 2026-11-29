@@ -9,7 +9,7 @@
   <nav><a href="index.html#download">Download</a><a class="lang" data-lang="hu" href="../privacy.html">Magyar</a></nav>
 </div></header>
 <main class="doc">
-<h1>Privacy Policy</h1><p class="muted">Jarvis · Last updated: 2026-11-16</p>
+<h1>Privacy Policy</h1><p class="muted">Jarvis · Last updated: 2026-11-29</p>
 
 <h2>Overview</h2>
 <p>Jarvis is a personal desktop assistant that runs entirely on the user's own devices. There is no Jarvis
@@ -52,6 +52,14 @@ including the Limited Use requirements.</p>
 <p>The user can sign out in Jarvis's settings, or revoke access at any time at
 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Uninstalling Jarvis and
 deleting its data folder removes all locally stored data.</p>
+
+<h2>Weather behind the mascot</h2>
+<p>The weather effect behind the mascot (on by default) fetches the current weather from
+<a href="https://open-meteo.com/">Open-Meteo</a> at the configured interval, every 30 minutes by default; this sends
+the coordinates of the location. If no town is set, Jarvis determines the location from the IP address, to city
+accuracy, using <a href="https://ipapi.co/">ipapi.co</a>; only the IP address is sent. When a town is set, its name is
+sent to Open-Meteo’s geocoding search. No other data is sent, and the developer has no access to any of it. The feature
+can be turned off under Settings → Mascot → “Weather behind the mascot”; then no such requests are made.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:kecsk.krisztian@gmail.com">kecsk.krisztian@gmail.com</a></p>
