@@ -98,6 +98,148 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
   .feat .grid { grid-column: 1; grid-row: auto; margin-top: 32px; }
 }
 
+/* funkció-animációk (feat.js): széles nézetben ragadós színpad a cím alatt, keskenyen a kártyában nyílik ki */
+.feat .wrap { grid-template-rows: auto auto 1fr; }
+.grid .card[data-feat] { cursor: pointer; }
+.grid .card[data-feat]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: -3px; }
+.grid .card.on { padding-left: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); box-shadow: inset 3px 0 0 var(--accent); }
+.grid .card .play { position: absolute; right: 0; bottom: 24px; width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--line-2); border-radius: 50%; color: var(--muted); transition: color 0.18s, border-color 0.18s, background 0.18s; }
+.grid .card .play svg { width: 12px; height: 12px; fill: currentColor; margin-left: 2px; }
+.grid .card:hover .play, .grid .card.on .play, .grid .card.open .play { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.grid .card .card-stage { display: none; }
+.stage { grid-column: 1; grid-row: 3; align-self: start; position: sticky; top: 84px; margin-top: 36px; }
+.stage-view, .card-stage { position: relative; aspect-ratio: 7 / 10; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--panel); box-shadow: 10px 10px 0 var(--panel-2); isolation: isolate; }
+.stage-view { max-height: calc(100vh - 170px); margin-inline: auto; }
+.stage-view::before, .card-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.5;
+  background: radial-gradient(circle, var(--line-2) 1px, transparent 1.6px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 75%); }
+.stage-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.stage-cap .name { color: var(--text); }
+@media (max-width: 900px) {
+  .stage { display: none; }
+  .grid .card .play { bottom: auto; top: 50px; }
+  .grid .card.open .card-stage { display: block; grid-column: 1 / -1; width: min(100%, 380px); margin: 18px auto 6px; box-shadow: 7px 7px 0 var(--panel-2); animation: feat-open 0.28s ease-out; }
+}
+@keyframes feat-open { from { opacity: 0; transform: translateY(-8px); } }
+
+/* klipek: a chat kitölti a keretet, a figura középen, alatta/fölötte a felirat */
+.clip { position: absolute; inset: 0; display: grid; place-items: center; }
+.chat-clip video, .chat-clip img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.mascot-clip video, .mascot-clip img { width: 72%; height: auto; display: block; }
+.mascot-clip .subs, .mascot-clip .toast, .mascot-clip .chips { position: absolute; left: 7%; right: 7%; font-size: 13.5px; line-height: 1.4; }
+.subs { bottom: 7%; display: grid; gap: 8px; }
+.subs p { margin: 0; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg-2); }
+.subs .you { justify-self: end; border-bottom-right-radius: 3px; color: var(--muted); font-style: italic; }
+.subs .me { justify-self: start; border-bottom-left-radius: 3px; border-color: var(--accent); }
+.run .subs .you { animation: sub-you 8.4s infinite; }
+.run .subs .me { animation: sub-me 8.4s infinite; }
+@keyframes sub-you { 0%, 4% { opacity: 0; transform: translateY(6px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes sub-me { 0%, 56% { opacity: 0; transform: translateY(6px); } 62%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.toast { top: 6%; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg-2); box-shadow: 4px 4px 0 var(--line-2); }
+.toast::before { content: ""; grid-row: 1 / span 3; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--accent-2); }
+.toast b { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.toast small { color: var(--muted); font-size: 12.5px; }
+.run .toast { animation: toast 6s infinite; }
+@keyframes toast { 0%, 44% { opacity: 0; transform: translateY(-12px); } 50%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.chips { bottom: 5%; display: grid; gap: 5px; }
+.chips span { padding: 4px 10px; border: 1.5px solid var(--line-2); border-radius: 8px; background: var(--bg-2); font: 500 12px var(--mono); color: var(--muted); opacity: 0.55; }
+.run .chips span { animation: chip 9s calc(var(--i) * 1.8s) infinite backwards; }
+@keyframes chip { 0% { opacity: 0.55; } 3%, 18% { opacity: 1; color: var(--text); border-color: var(--accent); transform: translateX(4px); } 21%, 100% { opacity: 0.55; } }
+
+/* rajzolt jelenetek (SVG): a site tokenjeivel, a végállapot az alap (animáció nélkül is értelmes) */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--mono); }
+.scene text { fill: var(--text); font-size: 11px; }
+.scene .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; fill: var(--muted); }
+.scene .cap { font-size: 10px; fill: var(--muted); }
+.scene .ttl { font: 700 14px var(--serif); }
+.scene .sub { font-size: 11px; fill: var(--muted); }
+.scene .wire, .scene .link { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.run .scene .wire { animation: dash 0.9s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -18; } }
+.scene rect, .scene .base, .scene path { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.s-machines .dev rect:first-child { fill: var(--bg-2); }
+.s-machines .base { fill: var(--panel-2); }
+.s-machines .ln { fill: var(--line-2); stroke: none; }
+.s-machines .got rect { fill: color-mix(in srgb, var(--accent) 18%, var(--panel)); stroke: var(--accent); }
+.s-machines .got text { font-size: 10px; }
+.s-machines .lock rect { fill: var(--accent); }
+.s-machines .lock path { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.s-machines .pkt { fill: var(--accent-2); stroke: var(--ink); stroke-width: 1.5; }
+.run .s-machines .got { animation: got 7.2s calc(var(--i) * 0.8s + 1.6s) infinite backwards; }
+@keyframes got { 0% { opacity: 0; transform: translateX(-10px); } 6%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+.s-routines .clock rect, .s-routines .pop > rect { fill: var(--bg-2); }
+.s-routines .time { font: 700 46px var(--mono); fill: var(--text); }
+.s-routines .t1 { opacity: 0; }
+.run .s-routines .t1 { animation: t1 8s infinite; }
+.run .s-routines .t2 { animation: t2 8s infinite; }
+@keyframes t1 { 0%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes t2 { 0%, 18% { opacity: 0; transform: translateY(-8px); } 22%, 100% { opacity: 1; transform: none; } }
+.s-routines .pop { transform-box: fill-box; transform-origin: center; }
+.s-routines .p1 > rect { stroke: var(--accent); }
+.run .s-routines .p1 { animation: pop1 8s infinite backwards; }
+.run .s-routines .p2 { animation: pop2 8s infinite backwards; }
+@keyframes pop1 { 0%, 22% { opacity: 0; transform: scale(0.85); } 28% { opacity: 1; transform: scale(1.04); } 32%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes pop2 { 0%, 48% { opacity: 0; transform: translateY(14px); } 55%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.s-routines .ac circle { fill: color-mix(in srgb, var(--accent-2) 25%, var(--panel)); }
+.s-routines .ac path { stroke: var(--accent-2); stroke-width: 2; }
+.s-routines .ok circle { fill: var(--ok); stroke: var(--ink); }
+.s-routines .ok path { fill: none; stroke: var(--on-accent); stroke-width: 2; }
+.s-routines .cal rect { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1; }
+.s-routines .cal .hit { fill: var(--accent); stroke: var(--ink); }
+.s-routines .bell path { fill: var(--accent); }
+.run .s-routines .bell { animation: ring 8s infinite; }
+@keyframes ring { 0%, 60% { rotate: 0deg; } 63% { rotate: 14deg; } 66% { rotate: -12deg; } 69% { rotate: 8deg; } 72%, 100% { rotate: 0deg; } }
+.s-skills .ask rect { fill: var(--accent); }
+.s-skills .ask text { fill: var(--on-accent); font-size: 11.5px; font-weight: 600; }
+.s-skills .back { fill: var(--panel-2); }
+.s-skills .front { fill: var(--bg-2); }
+.s-skills .sk rect { fill: var(--panel); }
+.s-skills .sk .md { font-size: 8.5px; fill: var(--accent); font-weight: 700; }
+.s-skills .sk .nm { font-size: 9.5px; fill: var(--muted); }
+.s-skills .hit rect { stroke: var(--accent); stroke-width: 2; }
+.s-skills .hit { transform: translateY(-64px); }
+.s-skills .loaded rect { fill: var(--ok); }
+.s-skills .loaded text { fill: var(--on-accent); font-weight: 700; }
+.run .s-skills .ask { animation: ask 7s infinite backwards; }
+.run .s-skills .hit { animation: lift 7s infinite backwards; }
+.run .s-skills .sk:not(.hit) { animation: jiggle 7s calc(var(--i) * 0.12s) infinite; }
+.run .s-skills .loaded { animation: loaded 7s infinite backwards; }
+@keyframes ask { 0% { opacity: 0; transform: translateY(-8px); } 8%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes lift { 0%, 28% { transform: none; } 42%, 92% { transform: translateY(-64px); } 100% { transform: none; } }
+@keyframes jiggle { 0%, 16% { transform: none; } 20% { transform: translateY(-6px); } 24%, 100% { transform: none; } }
+@keyframes loaded { 0%, 44% { opacity: 0; transform: scale(0.8); } 50%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.s-skills .loaded { transform-box: fill-box; transform-origin: center; }
+.s-xbox .tv rect:first-child { fill: #05070d; }
+.s-xbox .tv .lbl { fill: #98a2bb; }
+.s-xbox .road { fill: #2a3350; stroke: none; }
+.s-xbox .stripe { stroke: #e9edf7; stroke-width: 2; stroke-dasharray: 8 10; fill: none; }
+.run .s-xbox .stripe { animation: road 0.5s linear infinite; }
+@keyframes road { to { stroke-dashoffset: 18; } }
+.s-xbox .car { transform: translate(140px, 136px); }
+.s-xbox .car rect { fill: #5dd39e; stroke: #05070d; }
+.run .s-xbox .car { animation: car 3.2s ease-in-out infinite; }
+@keyframes car { 0%, 100% { transform: translate(132px, 136px) rotate(-6deg); } 50% { transform: translate(150px, 136px) rotate(6deg); } }
+.s-xbox .console rect { fill: var(--bg-2); }
+.s-xbox .console .logo { fill: none; stroke: var(--ok); stroke-width: 2; }
+.s-xbox .phone > rect:first-child { fill: var(--bg-2); }
+.s-xbox .phone .scr { fill: #05070d; }
+.s-xbox .pad { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1; }
+.s-xbox .knob { fill: var(--accent); stroke: var(--ink); stroke-width: 1; }
+.run .s-xbox .k1 { animation: stick 3.2s ease-in-out infinite; }
+.run .s-xbox .k2 { animation: stick 2.4s 0.4s ease-in-out infinite reverse; }
+@keyframes stick { 0%, 100% { transform: translate(-2px, 0); } 25% { transform: translate(0, -2px); } 50% { transform: translate(2px, 0); } 75% { transform: translate(0, 2px); } }
+.s-xbox .ctl path { fill: var(--panel); }
+.s-xbox .ctl circle:not(.knob) { fill: var(--accent-2); stroke: none; }
+.s-open .hub rect { fill: var(--bg-2); stroke-width: 2; }
+.s-open .pc rect { fill: var(--panel); }
+.s-open .pc:nth-of-type(odd) rect { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.s-open .pc text { font-size: 11.5px; font-weight: 600; }
+.run .s-open .pc { animation: snap 6s calc(var(--i) * 0.45s) infinite backwards; }
+.run .s-open .link { animation: link 6s calc(var(--i) * 0.45s) infinite backwards, dash 0.9s linear infinite; }
+@keyframes snap { 0% { opacity: 0; scale: 0.6; } 8% { opacity: 1; scale: 1.08; } 12%, 88% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 0.9; } }
+@keyframes link { 0%, 6% { opacity: 0; } 12%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.s-open .pc, .s-routines .bell { transform-box: fill-box; transform-origin: center; }
+
 .split { display: grid; gap: 56px; align-items: center; grid-template-columns: 1fr 1.05fr; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 40px; } }
 .split .shot { margin: 0; box-shadow: -10px 10px 0 var(--panel-2); }
@@ -172,6 +314,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: s
 }
 @media (prefers-reduced-motion: reduce) {
   .orb::before { animation: none; }
+  .stage *, .card-stage * { animation: none !important; }
   .btn, .grid .card { transition: none; }
   html { scroll-behavior: auto; }
 }
