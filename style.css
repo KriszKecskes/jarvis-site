@@ -275,8 +275,6 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
 .dv h4 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font: 700 19px/1.25 var(--serif); letter-spacing: -0.01em; }
 .dv p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
 .dv-new { padding: 1px 8px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 700 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
-.dv-how { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line-2); font: 500 12.5px/1.5 var(--mono); color: var(--text); }
-.dv-how span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .dv-common { margin-top: 44px; padding: 22px 24px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--bg-2); box-shadow: 6px 6px 0 var(--panel-2); }
 .dv-common h3 { margin: 0 0 14px; font: 700 21px/1.25 var(--serif); }
 .dv-common ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
