@@ -188,7 +188,7 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
 .s-routines .cal .hit { fill: var(--accent); stroke: var(--ink); }
 .s-routines .bell path { fill: var(--accent); }
 .run .s-routines .bell { animation: ring 8s infinite; }
-@keyframes ring { 0%, 60% { rotate: 0deg; } 63% { rotate: 14deg; } 66% { rotate: -12deg; } 69% { rotate: 8deg; } 72%, 100% { rotate: 0deg; } }
+@keyframes ring { 0%, 58% { transform: rotate(0); } 61% { transform: rotate(16deg); } 64% { transform: rotate(-13deg); } 67% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } 73%, 100% { transform: rotate(0); } }
 .s-skills .ask rect { fill: var(--accent); }
 .s-skills .ask text { fill: var(--on-accent); font-size: 11.5px; font-weight: 600; }
 .s-skills .back { fill: var(--panel-2); }
@@ -238,7 +238,10 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
 .run .s-open .link { animation: link 6s calc(var(--i) * 0.45s) infinite backwards, dash 0.9s linear infinite; }
 @keyframes snap { 0% { opacity: 0; scale: 0.6; } 8% { opacity: 1; scale: 1.08; } 12%, 88% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 0.9; } }
 @keyframes link { 0%, 6% { opacity: 0; } 12%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
-.s-open .pc, .s-routines .bell { transform-box: fill-box; transform-origin: center; }
+.s-open .pc { transform-box: fill-box; transform-origin: center; }
+/* a csengő a tetején lévő pontja körül leng (abszolút koordinátákban, a fill-box középpontja böngészőnként csúszik) */
+.s-routines .bell { transform-box: view-box; transform-origin: 48px 333px; }
+.s-routines .bell circle { fill: var(--accent); stroke: none; }
 
 .split { display: grid; gap: 56px; align-items: center; grid-template-columns: 1fr 1.05fr; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 40px; } }

@@ -102,7 +102,7 @@
       <g class="pop p2"><rect x="30" y="232" width="220" height="132" rx="12"/>
         <text x="48" y="258" class="cap">${esc(T.routines[3])}</text>
         <g class="cal">${Array.from({ length: 21 }, (_, i) => `<rect x="${48 + (i % 7) * 26}" y="${270 + Math.floor(i / 7) * 20}" width="20" height="14" rx="3" class="${i === 18 ? "hit" : ""}"/>`).join("")}</g>
-        <g class="bell" transform="translate(48 342)"><path d="M-6 6h12l-2-3v-5a4 4 0 0 0-8 0v5z"/></g>
+        <g class="bell"><path d="M42 348h12l-2-3v-5a4 4 0 0 0-8 0v5z"/><circle cx="48" cy="350.5" r="1.6"/></g>
         <text x="64" y="347" class="sub">${esc(T.routines[4])}</text></g>`),
 
     // a kéréshez illő skill kiemelkedik a mappából és betöltődik
