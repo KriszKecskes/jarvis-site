@@ -25,6 +25,7 @@
       skills: ["„írj commit-üzenetet”", "skillek/", "betöltve"],
       xbox: ["Xbox", "telefon", "tévé", "4K · helyi hálózat"],
       open: ["Ollama", "Felhős API", "MCP", "Telefon"],
+      mcp: ["külső asszisztens", "„Kapcsold fel a lámpát”", "saját token", "Konyhai lámpa · fel", "Klíma · 22 °C", "Emlékeztető · 18:00"],
       play: "Animáció",
     },
     en: {
@@ -36,6 +37,7 @@
       skills: ["“write a commit message”", "skills/", "loaded"],
       xbox: ["Xbox", "phone", "TV", "4K · local network"],
       open: ["Ollama", "Cloud API", "MCP", "Phone"],
+      mcp: ["another assistant", "“Turn on the light”", "your token", "Kitchen light · on", "AC · 22 °C", "Reminder · 18:00"],
       play: "Animation",
     },
   }[lang];
@@ -126,6 +128,17 @@
       <g class="ctl" transform="translate(70 340)"><path d="M-30 -14h60a16 16 0 0 1 15 20l-4 14a8 8 0 0 1-14 3l-6-8h-36l-6 8a8 8 0 0 1-14-3l-4-14a16 16 0 0 1 15-20z"/><circle cx="-16" cy="-2" r="5" class="knob k1"/><circle cx="18" cy="-4" r="3"/><circle cx="25" cy="2" r="3"/></g>
       <path class="wire" d="M104 330 L120 296"/>
       <text x="252" y="356" text-anchor="end" class="cap">${esc(T.xbox[3])}</text>`),
+
+    // egy másik asszisztens kérése a tokennel a Jarvishoz megy, ő kapcsol
+    mcp: () => svg("s-mcp", `
+      <g class="from"><rect x="30" y="24" width="220" height="70" rx="14"/>
+        <text x="140" y="48" text-anchor="middle" class="lbl">${esc(T.mcp[0])}</text><text x="140" y="74" text-anchor="middle" class="ttl">${esc(T.mcp[1])}</text></g>
+      <path class="wire" d="M140 94V168"/>
+      <circle r="5" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite" path="M140 96V166"/></circle>
+      <g class="key"><rect x="152" y="118" width="100" height="26" rx="13"/><text x="202" y="135" text-anchor="middle">✓ ${esc(T.mcp[2])}</text></g>
+      <g class="hub"><rect x="102" y="168" width="76" height="76" rx="16"/><image href="${new URL("../../logo.png", base).href}" x="118" y="184" width="44" height="44"/></g>
+      <path class="wire" d="M140 244V276"/>
+      ${[3, 4, 5].map((k, i) => `<g class="done" style="--i:${i}"><rect x="50" y="${276 + i * 36}" width="180" height="28" rx="14"/><text x="140" y="${294 + i * 36}" text-anchor="middle">${esc(T.mcp[k])}</text></g>`).join("")}`),
 
     // a Jarvis közepén, köré pattannak a bővítmények
     open: () => svg("s-open", `

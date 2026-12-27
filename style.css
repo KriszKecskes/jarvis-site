@@ -239,6 +239,16 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
 @keyframes snap { 0% { opacity: 0; scale: 0.6; } 8% { opacity: 1; scale: 1.08; } 12%, 88% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 0.9; } }
 @keyframes link { 0%, 6% { opacity: 0; } 12%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
 .s-open .pc { transform-box: fill-box; transform-origin: center; }
+.s-mcp .from rect, .s-mcp .hub rect { fill: var(--bg-2); }
+.s-mcp .key rect { fill: var(--ok); }
+.s-mcp .key text { fill: var(--on-accent); font-weight: 700; }
+.s-mcp .pkt { fill: var(--accent-2); stroke: var(--ink); stroke-width: 1.5; }
+.s-mcp .done rect { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); stroke: var(--accent); }
+.s-mcp .done text { font-size: 11.5px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .s-mcp .pkt { display: none; } }
+.s-mcp .key, .s-mcp .done { transform-box: fill-box; transform-origin: center; }
+.run .s-mcp .key { animation: loaded 7s infinite backwards; }
+.run .s-mcp .done { animation: got 7s calc(var(--i) * 0.6s + 2.2s) infinite backwards; }
 /* a csengő a tetején lévő pontja körül leng (abszolút koordinátákban, a fill-box középpontja böngészőnként csúszik) */
 .s-routines .bell { transform-box: view-box; transform-origin: 48px 333px; }
 .s-routines .bell circle { fill: var(--accent); stroke: none; }
