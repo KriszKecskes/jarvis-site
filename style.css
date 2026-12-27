@@ -209,27 +209,44 @@ section .sub { color: var(--muted); max-width: 520px; margin: 0 0 32px; }
 @keyframes jiggle { 0%, 16% { transform: none; } 20% { transform: translateY(-6px); } 24%, 100% { transform: none; } }
 @keyframes loaded { 0%, 44% { opacity: 0; transform: scale(0.8); } 50%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .s-skills .loaded { transform-box: fill-box; transform-origin: center; }
-.s-xbox .tv rect:first-child { fill: #05070d; }
-.s-xbox .tv .lbl { fill: #98a2bb; }
-.s-xbox .road { fill: #2a3350; stroke: none; }
-.s-xbox .stripe { stroke: #e9edf7; stroke-width: 2; stroke-dasharray: 8 10; fill: none; }
-.run .s-xbox .stripe { animation: road 0.5s linear infinite; }
-@keyframes road { to { stroke-dashoffset: 18; } }
-.s-xbox .car { transform: translate(140px, 136px); }
-.s-xbox .car rect { fill: #5dd39e; stroke: #05070d; }
-.run .s-xbox .car { animation: car 3.2s ease-in-out infinite; }
-@keyframes car { 0%, 100% { transform: translate(132px, 136px) rotate(-6deg); } 50% { transform: translate(150px, 136px) rotate(6deg); } }
-.s-xbox .console rect { fill: var(--bg-2); }
-.s-xbox .console .logo { fill: none; stroke: var(--ok); stroke-width: 2; }
-.s-xbox .phone > rect:first-child { fill: var(--bg-2); }
-.s-xbox .phone .scr { fill: #05070d; }
-.s-xbox .pad { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1; }
-.s-xbox .knob { fill: var(--accent); stroke: var(--ink); stroke-width: 1; }
-.run .s-xbox .k1 { animation: stick 3.2s ease-in-out infinite; }
-.run .s-xbox .k2 { animation: stick 2.4s 0.4s ease-in-out infinite reverse; }
-@keyframes stick { 0%, 100% { transform: translate(-2px, 0); } 25% { transform: translate(0, -2px); } 50% { transform: translate(2px, 0); } 75% { transform: translate(0, 2px); } }
-.s-xbox .ctl path { fill: var(--panel); }
-.s-xbox .ctl circle:not(.knob) { fill: var(--accent-2); stroke: none; }
+.s-xbox .frame { fill: #05070d; }
+.s-xbox .leg, .s-xbox .up { fill: none; stroke-linecap: round; }
+.s-xbox .up { stroke: var(--accent); stroke-width: 2; }
+.s-xbox .gm * { stroke: none; }
+.s-xbox .sky { fill: #18213f; }
+.s-xbox .moon { fill: #f4e9c1; }
+.s-xbox .far { fill: #24305a; }
+.s-xbox .near { fill: #1f4a55; }
+.s-xbox .soil { fill: #3a2b3f; }
+.s-xbox .grass { fill: #5dd39e; }
+.s-xbox .tiles rect { fill: #5a4560; }
+.s-xbox .crate { fill: #e0914f; }
+.s-xbox .gm .band { fill: none; stroke: #8f5227; stroke-width: 1.6; }
+.s-xbox .coin path { fill: #ffd766; }
+.s-xbox .body { fill: #5b8cff; }
+.s-xbox .visor { fill: #e9f6ff; }
+.s-xbox .foot { fill: #3d63c4; }
+.s-xbox .coming { transform: translate(104px, 0); }
+.s-xbox .ring { fill: #ffffff14; stroke: #ffffff66; }
+.s-xbox .nub { fill: #ffffffb0; stroke: none; }
+.s-xbox .key circle { fill: #05070d99; stroke: #ffffff80; }
+.s-xbox .key text { fill: #fff; font-size: 10px; font-weight: 700; }
+.s-xbox .key.hit circle { stroke: #5dd39e; }
+/* 2,4 mp-es kör: a láda 68%-nál ér a figurához, az ugrás és a gombnyomás 54%-nál indul */
+.run .s-xbox .coming { animation: coming 2.4s linear infinite; }
+.run .s-xbox .hero { animation: jump 2.4s infinite; }
+.run .s-xbox .coin { animation: coin 2.4s steps(1) infinite; }
+.run .s-xbox .tiles { animation: tiles 0.24s linear infinite; }
+.run .s-xbox .key.hit > g { animation: press 2.4s infinite; }
+.run .s-xbox .key.hit circle { animation: lit 2.4s infinite; }
+.run .s-xbox .up { animation: beam 1.2s ease-in-out infinite; }
+@keyframes coming { from { transform: translate(172px, 0); } to { transform: translate(-24px, 0); } }
+@keyframes jump { 0%, 54% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); } 68% { transform: translateY(-30px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); } 82%, 100% { transform: none; } }
+@keyframes coin { 0% { opacity: 1; } 68%, 100% { opacity: 0; } }
+@keyframes tiles { to { transform: translateX(-19px); } }
+@keyframes press { 0%, 52%, 68%, 100% { transform: none; } 56%, 64% { transform: scale(0.82); } }
+@keyframes lit { 0%, 52%, 68%, 100% { fill: #05070d99; } 56%, 64% { fill: #5dd39e; } }
+@keyframes beam { 0%, 100% { transform: translateY(3px); opacity: 0.45; } 50% { transform: translateY(-3px); opacity: 1; } }
 .s-open .hub rect { fill: var(--bg-2); stroke-width: 2; }
 .s-open .pc rect { fill: var(--panel); }
 .s-open .pc:nth-of-type(odd) rect { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); }

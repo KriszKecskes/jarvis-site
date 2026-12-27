@@ -23,7 +23,7 @@
       machines: ["Laptop", "Asztali gép", "projekt", "memória", "beszélgetés", "titkosított kapcsolat"],
       routines: ["minden hétköznap 7:30", "Nappali klíma", "bekapcsolva · 22 °C", "hónap utolsó péntekje", "Szólj a számlákról", "emlékeztető elküldve"],
       skills: ["„írj commit-üzenetet”", "skillek/", "betöltve"],
-      xbox: ["Xbox", "telefon", "tévé", "4K · helyi hálózat"],
+      xbox: ["a tévére is", "akár 4K · a helyi hálózaton"],
       open: ["Ollama", "Felhős API", "MCP", "Telefon"],
       mcp: ["külső asszisztens", "„Kapcsold fel a lámpát”", "saját token", "Konyhai lámpa · fel", "Klíma · 22 °C", "Emlékeztető · 18:00"],
       play: "Animáció",
@@ -35,7 +35,7 @@
       machines: ["Laptop", "Desktop", "project", "memory", "conversation", "encrypted link"],
       routines: ["every weekday 7:30", "Living room AC", "turned on · 22 °C", "last Friday of the month", "Remind me of the bills", "reminder sent"],
       skills: ["“write a commit message”", "skills/", "loaded"],
-      xbox: ["Xbox", "phone", "TV", "4K · local network"],
+      xbox: ["to the TV too", "up to 4K · on your local network"],
       open: ["Ollama", "Cloud API", "MCP", "Phone"],
       mcp: ["another assistant", "“Turn on the light”", "your token", "Kitchen light · on", "AC · 22 °C", "Reminder · 18:00"],
       play: "Animation",
@@ -115,19 +115,28 @@
         <path d="M30 226h220v140H30z" class="front"/><text x="48" y="252" class="lbl">${esc(T.skills[1])}</text></g>
       <g class="loaded"><rect x="84" y="296" width="112" height="28" rx="14"/><text x="140" y="314" text-anchor="middle">✓ ${esc(T.skills[2])}</text></g>`),
 
-    // konzol → telefon és tévé: a kép újrakódolás nélkül megy át, a joystick mozog, a játékban a kocsi kanyarog
-    xbox: () => svg("s-xbox", `
-      <g class="tv"><rect x="26" y="26" width="228" height="134" rx="8"/><g class="game"><path d="M112 156 L134 34 h12 L168 156z" class="road"/>
-        <path d="M140 40v112" class="stripe"/><g class="car"><rect x="-9" y="-13" width="18" height="26" rx="4"/></g></g>
-        <text x="40" y="48" class="lbl">${esc(T.xbox[2])}</text></g>
-      <path class="wire" d="M140 238V162"/><path class="wire" d="M180 270h40v-38"/>
-      <g class="console"><rect x="96" y="238" width="88" height="50" rx="8"/><circle cx="140" cy="263" r="9" class="logo"/><text x="140" y="304" text-anchor="middle" class="cap">${esc(T.xbox[0])}</text></g>
-      <text x="216" y="188" text-anchor="middle" class="cap">${esc(T.xbox[1])}</text>
-      <g class="phone"><rect x="168" y="196" width="96" height="44" rx="10"/><rect x="200" y="202" width="32" height="32" rx="2" class="scr"/>
-        <circle cx="184" cy="226" r="8" class="pad"/><circle cx="184" cy="226" r="4" class="knob k1"/><circle cx="248" cy="212" r="8" class="pad"/><circle cx="248" cy="212" r="4" class="knob k2"/></g>
-      <g class="ctl" transform="translate(70 340)"><path d="M-30 -14h60a16 16 0 0 1 15 20l-4 14a8 8 0 0 1-14 3l-6-8h-36l-6 8a8 8 0 0 1-14-3l-4-14a16 16 0 0 1 15-20z"/><circle cx="-16" cy="-2" r="5" class="knob k1"/><circle cx="18" cy="-4" r="3"/><circle cx="25" cy="2" r="3"/></g>
-      <path class="wire" d="M104 330 L120 296"/>
-      <text x="252" y="356" text-anchor="end" class="cap">${esc(T.xbox[3])}</text>`),
+    // a telefonon megnyomott gombra a figura ugrik, és ugyanaz a kép megy a tévén is
+    xbox: () => {
+      const star = (x, y) => `<path transform="translate(${x} ${y})" d="M0-5 1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5z"/>`;
+      // saját rajzolt ügyességi játék, 160×90-es pályán
+      const game = (x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice"><g class="gm">
+        <rect width="160" height="90" class="sky"/><circle cx="128" cy="20" r="9" class="moon"/>
+        <path class="far" d="M0 62Q22 38 46 60T96 56T160 58V90H0z"/><path class="near" d="M0 72Q30 56 62 70T120 68T160 70V90H0z"/>
+        <rect y="74" width="160" height="16" class="soil"/><rect y="74" width="160" height="3" class="grass"/>
+        <g class="tiles">${Array.from({ length: 12 }, (_, i) => `<rect x="${i * 19}" y="81" width="9" height="3" rx="1.5"/>`).join("")}</g>
+        <g transform="translate(16 0)"><g class="coming"><rect x="-7" y="61" width="14" height="13" rx="2" class="crate"/><path class="band" d="M-7 61l14 13M7 61l-14 13"/><g class="coin">${star(0, 36)}</g></g>
+        <g class="hero"><rect x="33" y="57" width="15" height="14" rx="6" class="body"/><rect x="39" y="61" width="9" height="5" rx="2.5" class="visor"/><rect x="35" y="71" width="4" height="3" rx="1" class="foot"/><rect x="42" y="71" width="4" height="3" rx="1" class="foot"/></g></g>
+      </g></svg>`;
+      const key = (x, y, name, cls = "") => `<g class="key ${cls}" transform="translate(${x} ${y})"><g><circle r="9"/><text text-anchor="middle" y="3.5">${name}</text></g></g>`;
+      return svg("s-xbox", `
+      <rect x="34" y="20" width="212" height="124" rx="7" class="frame"/>${game(39, 25, 202, 114)}
+      <path class="leg" d="M112 155l8-11M168 155l-8-11"/>
+      <path class="up" d="M140 196v-24m-7 7 7-7 7 7"/><text x="154" y="188" class="cap">${esc(T.xbox[0])}</text>
+      <rect x="16" y="210" width="248" height="134" rx="22" class="frame"/>${game(30, 217, 220, 120)}
+      <g class="stick"><circle cx="62" cy="306" r="19" class="ring"/><circle cx="62" cy="306" r="9" class="nub"/></g>
+      ${key(218, 288, "Y")}${key(200, 306, "X")}${key(236, 306, "B")}${key(218, 324, "A", "hit")}
+      <text x="140" y="378" text-anchor="middle" class="cap">${esc(T.xbox[1])}</text>`);
+    },
 
     // egy másik asszisztens kérése a tokennel a Jarvishoz megy, ő kapcsol
     mcp: () => svg("s-mcp", `
