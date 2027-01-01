@@ -13,19 +13,39 @@
     if (card.dataset.os === mine || (mine === "mac-arm" && card.dataset.os === "mac")) card.classList.add("me");
   });
   const size = (n) => (n >= 1e8 ? Math.round(n / 1e6) + " MB" : (n / 1e6).toFixed(1) + " MB");
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  const api = (path) => fetch(`https://api.github.com/repos/${REPO}/${path}`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const link = (a, asset) => {
+    a.href = asset.browser_download_url;
+    const info = a.parentElement.querySelector("[data-size]");
+    if (info) info.textContent = `${asset.name} · ${size(asset.size)}`;
+  };
+  api("releases/latest")
     .then((rel) => {
       document.querySelectorAll("[data-version]").forEach((e) => (e.textContent = rel.tag_name.replace(/^v/, "")));
       document.querySelectorAll("[data-kind]").forEach((a) => {
-        const asset = rel.assets.find((x) => kinds[a.dataset.kind].test(x.name));
-        if (!asset) return;
-        a.href = asset.browser_download_url;
-        const info = a.parentElement.querySelector("[data-size]");
-        if (info) info.textContent = `${asset.name} · ${size(asset.size)}`;
+        const kind = kinds[a.dataset.kind];
+        const asset = kind && rel.assets.find((x) => kind.test(x.name));
+        if (asset) link(a, asset);
       });
     })
     .catch(() => {}); // marad a kiadások oldalára mutató alaplink
+
+  // A szerver külön is kiadható (`server-v*`), és az nem „latest” kiadás: a legnagyobb verziójú szervercsomag kell,
+  // ahogy a szerver saját frissítője is keresi.
+  api("releases?per_page=30")
+    .then((releases) => {
+      let best = null;
+      for (const rel of releases) {
+        const m = /^(?:server-)?v(\d+)\.(\d+)\.(\d+)$/.exec(rel.tag_name);
+        if (!m || rel.draft || rel.prerelease) continue;
+        const asset = rel.assets.find((x) => /server-linux-x86_64\.gz$/.test(x.name));
+        const key = m[1] * 1e6 + m[2] * 1e3 + +m[3];
+        if (asset && (!best || key > best.key)) best = { key, asset };
+      }
+      if (best) document.querySelectorAll('[data-kind="server"]').forEach((a) => link(a, best.asset));
+    })
+    .catch(() => {});
 })();
 
 // A figura tétlen animációja (az app saját rendererének felvétele, oda-vissza ismétlődik, így nincs ugrás a hurok végén).
